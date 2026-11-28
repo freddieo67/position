@@ -57,16 +57,23 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
     // htmlSource memoiseras så att WebView ALDRIG laddar om sidan och återställer kartzoomen
     const htmlSource = useMemo(
       () => ({
+        baseUrl: 'https://position-614814853862.europe-north1.run.app',
         html: `
     <!DOCTYPE html>
     <html>
     <head>
       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <meta name="referrer" content="origin" />
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';" />
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+      <script>
+        if (typeof L === 'undefined') {
+          document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\\/script>');
+        }
+      </script>
       <style>
-        body { padding: 0; margin: 0; }
-        html, body, #map { height: 100vh; width: 100vw; }
+        body { padding: 0; margin: 0; background: #e8ecef; }
+        html, body, #map { height: 100vh; width: 100vw; background: #e8ecef; }
         .leaflet-tile-pane { filter: grayscale(0.18) sepia(0.11) contrast(0.98) brightness(1.01); }
         @keyframes popIn {
           0% { transform: translateX(-26%) scale(0.5) translateY(8px); opacity: 0; }
@@ -82,10 +89,25 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
           zoomControl: false,
           maxZoom: 22
         }).setView([${initialCenterRef.current.lat}, ${initialCenterRef.current.lng}], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        var osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 22,
           maxNativeZoom: 19
         }).addTo(map);
+
+        var tileErrorCount = 0;
+        var switchedToFallback = false;
+        osmLayer.on('tileerror', function(err) {
+          tileErrorCount++;
+          if (!switchedToFallback && tileErrorCount >= 2) {
+            switchedToFallback = true;
+            map.removeLayer(osmLayer);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+              subdomains: 'abcd',
+              maxZoom: 22,
+              maxNativeZoom: 19
+            }).addTo(map);
+          }
+        });
 
         map.on('moveend', function() {
           var c = map.getCenter();
@@ -243,6 +265,7 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
       <View style={styles.container}>
         <WebView
           ref={webViewRef}
+          originWhitelist={['*']}
           source={htmlSource}
           style={styles.map}
           scrollEnabled={false}
@@ -265,6 +288,14 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
               pendingFocus.current = null;
               flyTo(lat, lng, targetZoom);
             }
+          }}
+          onContentProcessDidTerminate={() => {
+            readyRef.current = false;
+            webViewRef.current?.reload();
+          }}
+          onRenderProcessGone={() => {
+            readyRef.current = false;
+            webViewRef.current?.reload();
           }}
         />
       </View>

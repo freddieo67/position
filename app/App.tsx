@@ -282,6 +282,20 @@ export default function App() {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
         setErrorMsg(i18n.t('location_permission_denied'));
+        if (active && !locationRef.current) {
+          updateLocation({
+            coords: {
+              latitude: 59.3293,
+              longitude: 18.0686,
+              altitude: null,
+              accuracy: 100,
+              altitudeAccuracy: null,
+              heading: null,
+              speed: null,
+            },
+            timestamp: Date.now(),
+          });
+        }
         return;
       }
 
