@@ -85,6 +85,10 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
     <body>
       <div id="map"></div>
       <script>
+        if (typeof L === 'undefined') {
+          var el = document.getElementById('map');
+          if (el) el.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:-apple-system,sans-serif;color:#475569;font-size:14px;">Kartan kunde inte laddas. Kontrollera internetanslutning eller eventuell annonsblockerare/VPN.</div>';
+        } else {
         var map = L.map('map', {
           zoomControl: false,
           maxZoom: 22
@@ -246,6 +250,7 @@ const LeafletMap = React.forwardRef<LeafletMapRef, Props>(
               delete markers[id];
             }
           }
+        }
         }
       </script>
     </body>

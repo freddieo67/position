@@ -47,7 +47,7 @@ function parseId(value: unknown): number | null {
   return Number.isInteger(n) && n > 0 ? n : null;
 }
 
-const VALID_ICONS = ['🐷', '👽', '🤡', '🍺', '🦉', '📷'];
+const VALID_ICONS = ['🐷', '👽', '🤡', '🍺', '🦉', '🐸', '🐵', '🦀', '🙂', '👻', '💀', '🐍', '🐳', '📷'];
 
 // Sparar en delad position (sender -> receiver) som syns i durationMinutes
 async function insertShare(

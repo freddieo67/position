@@ -371,15 +371,26 @@ export default function App() {
     };
   }, []);
 
-  // Registrera enhetens push-token hos backend när användaren är inloggad
+  // Registrera enhetens push-token hos backend när användaren är inloggad (och försök igen när appen återaktiveras)
   useEffect(() => {
     if (!user) return;
-    (async () => {
+    let cancelled = false;
+    const syncPushToken = async () => {
       const token = await registerForPushToken();
-      if (token) {
+      if (!cancelled && token) {
         await api.savePushToken(user.id, token).catch(error => console.warn('Kunde inte spara push-token:', error));
       }
-    })();
+    };
+    syncPushToken();
+    const sub = AppState.addEventListener('change', state => {
+      if (state === 'active') {
+        syncPushToken();
+      }
+    });
+    return () => {
+      cancelled = true;
+      sub.remove();
+    };
   }, [user]);
 
   // Dela min (färska) position med en annan användare
