@@ -34,6 +34,7 @@
       }
     },
     "android": {
+      "versionCode": 2,
       "predictiveBackGestureEnabled": false,
       "package": "com.xspecio.position",
       "googleServicesFile": "./google-services.json",
@@ -84,7 +85,7 @@
         {
           "android": {
             "compileSdkVersion": 36,
-            "targetSdkVersion": 34,
+            "targetSdkVersion": 36,
             "buildToolsVersion": "34.0.0"
           }
         }

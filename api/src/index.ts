@@ -90,6 +90,67 @@ app.get('/health', async (req, res) => {
   }
 });
 
+app.get('/privacy', (_req, res) => {
+  res.type('html').send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Position</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #0f172a; }
+    h1 { color: #0F4C5C; }
+    h2 { margin-top: 24px; font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy for Position</h1>
+  <p><strong>Last updated:</strong> December 2026</p>
+  <p>Position is a temporary location-sharing app designed to help friends meet up without continuous tracking.</p>
+  <h2>1. Data We Collect</h2>
+  <ul>
+    <li><strong>Phone number &amp; display name:</strong> Used to create your account and let friends find you.</li>
+    <li><strong>Contacts:</strong> Phone numbers from your address book are matched against registered users to show which friends use Position. Your address book is not stored permanently on our servers.</li>
+    <li><strong>Location data:</strong> Collected only when you actively choose to share your location (30 min, 60 min, or 4 hours). Shared locations and meeting points are automatically deleted when they expire.</li>
+    <li><strong>Photos &amp; messages:</strong> Photos ("Phing") and short messages ("Flash-mess") are only sent to the friends you select and expire automatically.</li>
+    <li><strong>Push notification token:</strong> Used solely to deliver notifications about incoming shares, requests, and messages.</li>
+  </ul>
+  <h2>2. Data Sharing &amp; Third Parties</h2>
+  <p>We do not sell your personal data. Location, photos, and messages are shared only with the specific friends you choose. Push notifications are delivered via Expo / Apple APNs / Google FCM.</p>
+  <h2>3. Data Retention &amp; Deletion</h2>
+  <p>Shared locations and photos are automatically deleted from our database upon expiration. You can stop sharing at any time inside the app. To request account deletion, contact <a href="mailto:fredrik.o@zohomail.com">fredrik.o@zohomail.com</a>.</p>
+</body>
+</html>`);
+});
+
+app.get('/child-safety', (_req, res) => {
+  res.type('html').send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child Safety Standards – Position</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #0f172a; }
+    h1 { color: #0F4C5C; }
+    h2 { margin-top: 24px; font-size: 1.15rem; }
+  </style>
+</head>
+<body>
+  <h1>Child Safety Standards for Position</h1>
+  <p><strong>Last updated:</strong> December 2026</p>
+  <p>Position has zero tolerance for Child Sexual Abuse and Exploitation (CSAE) and Child Sexual Abuse Material (CSAM).</p>
+  <h2>1. Prevention &amp; Safety</h2>
+  <ul>
+    <li>Position only allows communication between users who already have each other's phone numbers in their contacts. There is no public discovery, public feed, or stranger search.</li>
+    <li>All shared locations, photos, and messages expire automatically.</li>
+  </ul>
+  <h2>2. Reporting &amp; Enforcement</h2>
+  <p>Users can report any safety concerns or inappropriate behavior directly to our safety contact at <a href="mailto:fredrik.o@zohomail.com">fredrik.o@zohomail.com</a>. We promptly review all reports, remove offending content or accounts, and report CSAM to relevant national and regional authorities in accordance with applicable laws.</p>
+</body>
+</html>`);
+});
+
 // Skapa en ny användare (eller logga in)
 app.post('/users', async (req, res) => {
   const { phone_number, display_name } = req.body;
